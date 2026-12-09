@@ -1,0 +1,36 @@
+Options ResourceUsage=yes UseNutmegFormat=no ASCII_Rawfile=yes TopDesignName="PDN_lib:PDN_Optimized:schematic"
+; Low-inductance multiphase VRM + solid power plane (R=0.5 mOhm, L=5.0 nH)
+R:R_vrm pdn n_vrm R=0.5 mOhm
+L:L_vrm n_vrm 0 L=5.0 nH
+; High-density polymer bulk bank (4x 470 uF low-ESR polymer, total 1880 uF, ESR=1.5 mOhm, ESL=0.45 nH)
+C:C_bulk pdn n_bulk1 C=1880 uF
+R:R_bulk n_bulk1 n_bulk2 R=1.5 mOhm
+L:L_bulk n_bulk2 0 L=0.45 nH
+; Tier 1 MLCC: 36x 22 uF (ESR=3 mOhm/36, ESL=0.45 nH/36)
+C:C_t1 pdn n_t1a C=792 uF
+R:R_t1 n_t1a n_t1b R=0.083 mOhm
+L:L_t1 n_t1b 0 L=0.0125 nH
+; Tier 2 MLCC: 64x 1 uF (ESR=5 mOhm/64, ESL=0.28 nH/64)
+C:C_t2 pdn n_t2a C=64 uF
+R:R_t2 n_t2a n_t2b R=0.078 mOhm
+L:L_t2 n_t2b 0 L=0.0044 nH
+; Tier 3 MLCC: 120x 100 nF (ESR=10 mOhm/120, ESL=0.18 nH/120)
+C:C_t3 pdn n_t3a C=12 uF
+R:R_t3 n_t3a n_t3b R=0.083 mOhm
+L:L_t3 n_t3b 0 L=0.0015 nH
+; Tier 4 MLCC: 160x 10 nF (ESR=15 mOhm/160, ESL=0.12 nH/160)
+C:C_t4 pdn n_t4a C=1.6 uF
+R:R_t4 n_t4a n_t4b R=0.094 mOhm
+L:L_t4 n_t4b 0 L=0.00075 nH
+; Enhanced On-die + Package MIM decoupling (4 uF, ESR=1.2 mOhm, ESL=0.002 nH)
+C:C_die pdn n_die1 C=4 uF
+R:R_die n_die1 n_die2 R=1.2 mOhm
+L:L_die n_die2 0 L=0.002 nH
+
+Port:Term1 pdn 0 Num=1 Z=50 Ohm
+S_Param:SP1 CalcS=yes CalcY=no CalcZ=yes GroupDelayAperture=1e-4 FreqConversion=no \
+FreqConversionPort=1 StatusLevel=2 CalcNoise=no SortNoise=0 BandwidthForNoise=1.0 Hz DevOpPtLevel=0 \
+SweepVar="freq" SweepPlan="SP1_stim" OutputPlan="SP1_Output"
+SweepPlan: SP1_stim Start=10e3 Hz Stop=2.5e9 Hz Dec=80
+OutputPlan:SP1_Output Type="Output" UseEquationNestLevel=yes EquationNestLevel=2 \
+UseSavedEquationNestLevel=yes SavedEquationNestLevel=2

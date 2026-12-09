@@ -1,0 +1,20 @@
+Options ResourceUsage=yes UseNutmegFormat=no ASCII_Rawfile=yes TopDesignName="PDN_lib:PDN_Baseline:schematic"
+; VRM + PCB plane branch
+R:R_vrm pdn n_vrm R=0.8 mOhm
+L:L_vrm n_vrm 0 L=20.5 nH
+; Bulk capacitor bank (2x 470 uF equivalent)
+C:C_bulk pdn n_bulk1 C=940 uF
+R:R_bulk n_bulk1 n_bulk2 R=6.0 mOhm
+L:L_bulk n_bulk2 0 L=2.0 nH
+; On-die capacitance
+C:C_die pdn n_die1 C=400 nF
+R:R_die n_die1 n_die2 R=8.0 mOhm
+L:L_die n_die2 0 L=0.06 nH
+
+Port:Term1 pdn 0 Num=1 Z=50 Ohm
+S_Param:SP1 CalcS=yes CalcY=no CalcZ=yes GroupDelayAperture=1e-4 FreqConversion=no \
+FreqConversionPort=1 StatusLevel=2 CalcNoise=no SortNoise=0 BandwidthForNoise=1.0 Hz DevOpPtLevel=0 \
+SweepVar="freq" SweepPlan="SP1_stim" OutputPlan="SP1_Output"
+SweepPlan: SP1_stim Start=10e3 Hz Stop=2.5e9 Hz Dec=80
+OutputPlan:SP1_Output Type="Output" UseEquationNestLevel=yes EquationNestLevel=2 \
+UseSavedEquationNestLevel=yes SavedEquationNestLevel=2

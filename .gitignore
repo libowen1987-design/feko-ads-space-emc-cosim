@@ -1,0 +1,34 @@
+# Third-party cloned reference repositories (kept local only)
+refs/scikit-rf/
+refs/gerber2ems/
+refs/opensipi/
+refs/SPIRAL/
+
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# FEKO & ADS binary / large intermediate solver files & GUI locks
+*.cdslck
+.lock
+*.bak
+*.out
+*.str
+*.bof
+*.fek
+*.cfm
+*.cfx
+*.raw
+*.ds
+*_data/
+dc_annotation/
+cosim_demo/ads_pdn/ADS_SpaceEMC_wrk/
+cosim_demo/ads_pdn/*_results.csv
+
+de_sim.cfg
+hpeesofsim.cfg
+

@@ -1,0 +1,69 @@
+{
+  "provenance": {
+    "em_solver": "Altair Feko 2022.2-23547 / CADFEKO 2022.2-23555 MoM via feko-mcp",
+    "circuit_solver": "Keysight ADS 2027 hpeesofsim 650.shp",
+    "cascade_engine": "scikit-rf 1.7.0 (Circuit + Network)"
+  },
+  "feko_em": {
+    "feko_version": null,
+    "runtime_seconds": null,
+    "peak_memory_mb": 0.2100146484375,
+    "completed": true,
+    "errors": [],
+    "warnings_count": 0,
+    "n_frequencies": 61,
+    "freq_min_hz": 500000000.0,
+    "freq_max_hz": 2000000000.0,
+    "s3p_path": "satellite_cavity_coupling_V1_261209.s3p",
+    "out_path": "feko_em/sat_bay_3port_V1_261209.out",
+    "is_passive": true,
+    "is_reciprocal": false,
+    "f_check_hz": 1575000000.0,
+    "S11_dB_at_1575MHz": -0.5726925537863065,
+    "S21_dB_at_1575MHz": -31.957531218847457,
+    "S32_dB_at_1575MHz": -36.37371670224319,
+    "S31_dB_at_1575MHz": -53.94646874086383,
+    "S33_dB_at_1575MHz": -0.5459190143844705
+  },
+  "ads_pdn": {
+    "baseline_max_Z_mOhm": 912.3178604451324,
+    "optimized_max_Z_mOhm": 5.5821095041993125,
+    "baseline_Z_at_1575MHz_mOhm": 575.6238371543232,
+    "optimized_Z_at_1575MHz_mOhm": 3.5145272952337954,
+    "cmf_S21_dB_at_1575MHz": -46.31621857311545,
+    "target_impedance_mOhm": 2.0
+  },
+  "transient_pi": {
+    "v_nom_V": 1.0,
+    "i_step_A": 25.0,
+    "allowable_droop_mV": 50.0,
+    "pre_trigger_max_abs_error_mV_base": 2.0664432479235995,
+    "pre_trigger_max_abs_error_mV_opt": 0.010073494360329782,
+    "baseline_max_droop_mV": 1421.1625032748304,
+    "baseline_max_overshoot_mV": 1401.3507359892192,
+    "baseline_pi_pass": false,
+    "optimized_max_droop_mV": 33.69499406629184,
+    "optimized_max_overshoot_mV": 19.92330959731392,
+    "optimized_pi_pass": true
+  },
+  "gnss_l1_self_compatibility": {
+    "center_freq_MHz": 1575.42,
+    "band_MHz": [
+      1565.42,
+      1585.42
+    ],
+    "thermal_noise_floor_dBm_per_Hz": -171.9751871942281,
+    "desense_limit_dB": 1.0,
+    "dm_to_cm_conversion_dB": -12.0,
+    "baseline_gnss_peak_psd_dBm_Hz": -173.20546081341672,
+    "baseline_gnss_mean_psd_dBm_Hz": -174.61248884519233,
+    "baseline_gnss_peak_desense_dB": 2.438582395425733,
+    "baseline_gnss_mean_desense_dB": 1.8765132218806277,
+    "baseline_emc_pass": false,
+    "optimized_gnss_peak_psd_dBm_Hz": -263.8309119506119,
+    "optimized_gnss_mean_psd_dBm_Hz": -265.23389836325833,
+    "optimized_gnss_peak_desense_dB": 2.832773649034273e-09,
+    "optimized_gnss_mean_desense_dB": 2.050752237436215e-09,
+    "optimized_emc_pass": true
+  }
+}

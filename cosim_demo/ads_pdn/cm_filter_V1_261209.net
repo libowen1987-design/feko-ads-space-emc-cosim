@@ -1,0 +1,24 @@
+Options ResourceUsage=yes UseNutmegFormat=no ASCII_Rawfile=yes TopDesignName="PDN_lib:CM_Filter:schematic"
+; Input Y-cap branch (2.2 nF with ESL=0.45 nH, ESR=0.15 Ohm)
+C:Cy1 in n_y1a C=2.2 nF
+R:Ry1 n_y1a n_y1b R=0.15 Ohm
+L:Ly1 n_y1b 0 L=0.45 nH
+
+; Common-mode choke series branch (2.2 uH // R_core=1200 Ohm // C_p=0.6 pF)
+L:Lcm in out L=2.2 uH
+R:Rcore in out R=1200 Ohm
+C:Cp in out C=0.6 pF
+
+; Output Y-cap branch (2.2 nF with ESL=0.45 nH, ESR=0.15 Ohm)
+C:Cy2 out n_y2a C=2.2 nF
+R:Ry2 n_y2a n_y2b R=0.15 Ohm
+L:Ly2 n_y2b 0 L=0.45 nH
+
+Port:Term1 in 0 Num=1 Z=50 Ohm
+Port:Term2 out 0 Num=2 Z=50 Ohm
+S_Param:SP1 CalcS=yes CalcY=no CalcZ=no GroupDelayAperture=1e-4 FreqConversion=no \
+FreqConversionPort=1 StatusLevel=2 CalcNoise=no SortNoise=0 BandwidthForNoise=1.0 Hz DevOpPtLevel=0 \
+SweepVar="freq" SweepPlan="SP1_stim" OutputPlan="SP1_Output"
+SweepPlan: SP1_stim Start=10e3 Hz Stop=2.5e9 Hz Dec=80
+OutputPlan:SP1_Output Type="Output" UseEquationNestLevel=yes EquationNestLevel=2 \
+UseSavedEquationNestLevel=yes SavedEquationNestLevel=2
