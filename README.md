@@ -28,31 +28,31 @@
 
 ---
 
-## 二、目录结构
+## 二、目录结构与模型版本（V1 原型 vs V2 物理升级版）
 
-- `cosim_demo/`：场路协同核心源码、输入网表、FEKO Lua 与 `.s3p`
-  - [`run_feko_em_V1_261209.py`](cosim_demo/run_feko_em_V1_261209.py)：调用 `feko-mcp` 生成 [CADFEKO Lua](cosim_demo/feko_em/sat_bay_3port_V1_261209.lua)、执行 FEKO MoM 并导出 [`.s3p`](cosim_demo/satellite_cavity_coupling_V1_261209.s3p)
-  - [`run_ads_pdn_V1_261209.py`](cosim_demo/run_ads_pdn_V1_261209.py)：调用 ADS 2027 `hpeesofsim.exe` 求解 Baseline PDN、Optimized PDN 与共模滤波器，并与解析公式交叉校验（相对误差 `<= 1.83e-9`）
-  - [`build_ads_workspace_V1_261209.py`](cosim_demo/build_ads_workspace_V1_261209.py)：使用 ADS 2027 Python API (`keysight.ads.de` / `keysight.ads.dds`) 生成可直接在 ADS GUI 打开的 `ADS_SpaceEMC_wrk`（含嵌入 FEKO `.s3p` 的 `Cosim_EM_Circuit` 原理图与 `.dds` 曲线视图）
-  - [`space_compute_emc_cosim_V1_261209.py`](cosim_demo/space_compute_emc_cosim_V1_261209.py)：`scikit-rf Circuit` 级联、突发推理瞬态跌落、GNSS L1 去敏计算与出图
-  - `outputs/`：指标汇总 [`cosim_metrics_V1_261209.json`](cosim_demo/outputs/cosim_metrics_V1_261209.json) 与三张高分辨率结果图
-- [`refs/README_开源项目对比_V1_261209.md`](refs/README_开源项目对比_V1_261209.md)：`scikit-rf`、`gerber2ems`、`OpenSIPI` 及商业工具链 MCP 对比说明
+| 维度 | V1（软件链路原型） | V2（物理级 FEKO 模型升级版 · 推荐） |
+|---|---|---|
+| **FEKO 3D 模型** | 开放 PEC 底板 + 隔板 + 3 根 60 mm 悬浮短偶极子 | **`300×250×120 mm` 开缝 CFRP 封闭舱体（`σ=20,000 S/m`, 顶部 `95×14 mm` 热控/线束缝隙）** |
+| **Port 1 / Port 2** | 悬浮短线探针 | **Port 1：算力散热器 ↔ 舱底板共模馈电带；Port 2：穿舱电源线束远端搭铁回路** |
+| **Port 3（GNSS Rx）** | 失配短偶极子（`\|S33\| = -0.55 dB`） | **舱体外顶面 1575 MHz 谐振 GNSS L1 微带贴片天线（`85.7×100×6 mm`, `\|S33\| = -6.90 dB`）** |
+| **FEKO `.s3p` & 配方** | [`satellite_cavity_coupling_V1_261209.s3p`](cosim_demo/satellite_cavity_coupling_V1_261209.s3p) | [`satellite_enclosure_patch_V2_261209.s3p`](cosim_demo/satellite_enclosure_patch_V2_261209.s3p)（复用 `feko-mcp` 新增的 `generate_spacecraft_emc_enclosure_script`） |
+| **核心脚本** | `run_feko_em_V1_261209.py` / `space_compute_emc_cosim_V1_261209.py` / `build_ads_workspace_V1_261209.py` | [`run_feko_em_V2_261209.py`](cosim_demo/run_feko_em_V2_261209.py) / [`space_compute_emc_cosim_V2_261209.py`](cosim_demo/space_compute_emc_cosim_V2_261209.py) / [`build_ads_workspace_V2_261209.py`](cosim_demo/build_ads_workspace_V2_261209.py) |
 
 ---
 
-## 三、关键仿真结果（1.0 V 核心轨 · 25 A 突发推理 · GNSS L1）
+## 三、V2 关键仿真结果（1.0 V 核心轨 · 25 A 突发推理 · GNSS L1）
 
 | 评估维度 | Baseline（无局部去耦 + 无共模滤波） | Optimized（分级 MLCC 阵列 + 共模滤波） | 工程门限 / 结论 |
 |---|---|---|---|
 | **PDN 全频段峰值阻抗**（ADS 2027） | `912.3 mΩ`（`1575 MHz` 处 `575.6 mΩ`） | `5.58 mΩ`（`1575 MHz` 处 `3.51 mΩ`） | 目标阻抗 `2.0 mΩ` |
 | **瞬态母线最大跌落**（`t_r ≈ 25 ns`） | `1421.2 mV`（**FAIL**） | **`33.7 mV`**（**PASS**） | `±50 mV`（`±5%`） |
-| **FEKO 舱体隔离度**（`1575 MHz`） | `\|S21\| = -31.96 dB`，`\|S32\| = -36.37 dB`，`\|S31\| = -53.95 dB` | 同上（无源互易 3 端口腔体模型） | ADS CMF `@1575 MHz = -46.32 dB` |
-| **GNSS L1 端口 3 干扰均值 PSD** | `-174.61 dBm/Hz`（峰值 `-173.21 dBm/Hz`） | `-265.23 dBm/Hz`（综合抑制 `~90.6 dB`） | 热底噪 `-171.98 dBm/Hz`（`NF=2 dB`） |
-| **带内底噪抬升 `ΔP_noise`** | 均值 `1.88 dB` / 峰值 `2.44 dB`（**FAIL**） | 均值 `2.05e-9 dB` / 峰值 `2.83e-9 dB`（**PASS**） | `≤ 1.0 dB` |
+| **FEKO V2 舱体-贴片耦合**（`1575 MHz`） | `\|S33\| = -6.90 dB`，`\|S21\| = -25.90 dB`，`\|S32\| = -43.96 dB`，`\|S31\| = -59.15 dB` | 同上（无源 3 端口 MoM；并观测到 `~1450 MHz` 舱体/缝隙耦合峰） | ADS `Cosim_EM_Circuit \|S21\| = -111.49 dB` |
+| **GNSS L1 端口 3 干扰 PSD** | 均值 `-178.37 dBm/Hz`（峰值 `-175.35 dBm/Hz`） | 均值 `-268.97 dBm/Hz`（综合抑制 `~90.6 dB`） | 热底噪 `-171.98 dBm/Hz`（`NF=2 dB`） |
+| **带内底噪抬升 `ΔP_noise`** | 均值 `0.89 dB` / 峰值 **`1.64 dB`**（**FAIL**） | 均值 `8.67e-10 dB` / 峰值 `1.79e-9 dB`（**PASS**） | `≤ 1.0 dB` |
 
-![PDN 阻抗与 FEKO/ADS 耦合特性](cosim_demo/outputs/pdn_impedance_comparison_V1_261209.png)
-![突发推理负载电流与母线电压跌落](cosim_demo/outputs/bus_voltage_droop_V1_261209.png)
-![GNSS L1 接收机干扰功率谱与底噪抬升](cosim_demo/outputs/receiver_desensitization_V1_261209.png)
+![V2 PDN 阻抗与开缝 CFRP 舱体-谐振贴片耦合特性](cosim_demo/outputs/pdn_impedance_comparison_V2_261209.png)
+![V2 突发推理负载电流与母线电压跌落](cosim_demo/outputs/bus_voltage_droop_V2_261209.png)
+![V2 GNSS L1 接收机干扰功率谱与底噪抬升](cosim_demo/outputs/receiver_desensitization_V2_261209.png)
 
 ---
 
