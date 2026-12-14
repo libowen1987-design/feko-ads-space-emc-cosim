@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "seesaw_ce_drop_db": 36.925170564884255,
+    "seesaw_re_rise_db": 25.248703801896355,
+    "seesaw_icm_rise_db": 19.700232194177687,
+    "seesaw_ce_re_pass": true,
+    "ttc_65MHz_c1_dbm": -84.1108480725531,
+    "ttc_65MHz_c2_dbm": -55.9980870475634,
+    "ttc_seesaw_55_85MHz_jump_db": 25.169036138763786,
+    "ttc_c2_seesaw_desens_db": 68.59628363061324,
+    "ttc_c2_vhf_desens_db": 25.640550337465662,
+    "ttc_c2_uhf_desens_db": 47.90880282833572,
+    "ttc_seesaw_desens_pass": true,
+    "c3_ce_min_margin_db": 4.347959939195263,
+    "c3_re_min_margin_db": 18.378432690448857,
+    "c3_ttc_seesaw_desens_db": 0.061250219540144556,
+    "c3_ttc_vhf_desens_db": 0.011687373533698437,
+    "c3_ttc_uhf_desens_db": 0.03483576522925765,
+    "c3_ttc_30_300MHz_desens_max_db": 0.061250219540144556,
+    "c3_uhf_suppression_vs_c2_db": 68.84889257350243,
+    "v5_case3_ce_re_ttc_pass": true,
+    "c4a_re_improvement_vs_c1_db": 36.62540407110454,
+    "c4b_re_median_degrad_vs_c4a_db": 26.74992873843879,
+    "c4b_ttc_median_degrad_vs_c4a_db": 24.230311392575146,
+    "c4a_ttc_vhf_desens_db": 0.034480799695105833,
+    "shield_pigtail_ttc_pass": true,
+    "v2_gnss_baseline_desens_db": 1.64145572733707,
+    "v2_gnss_optimized_desens_db": 1.7921890956349639e-09,
+    "gnss_highband_v2_pass": true
+  }
+}

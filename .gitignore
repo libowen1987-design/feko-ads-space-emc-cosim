@@ -28,6 +28,8 @@ venv/
 dc_annotation/
 cosim_demo/ads_pdn/ADS_SpaceEMC_wrk/
 cosim_demo/ads_pdn/ADS_SpaceEMC_V2_wrk/
+cosim_demo/ads_pdn/ADS_SpaceEMC_V3_wrk/
+cosim_demo/ads_pdn/ADS_SpaceEMC_V5_wrk/
 cosim_demo/ads_pdn/*_results.csv
 cosim_demo/feko_em_v2/*.out
 cosim_demo/feko_em_v2/*.str
@@ -37,6 +39,11 @@ cosim_demo/feko_em_v2/*.cfm
 cosim_demo/feko_em_v2/*.cfx
 cosim_demo/feko_em_v2/*.bak
 cosim_demo/feko_em_v2/.lock
+cosim_demo/feko_em_v2/runfeko_tmp_*
+cosim_demo/feko_harness_v*/smoke_*/
+cosim_demo/feko_spacecraft_v5/smoke_*/
+*.mat
+README_backup_*.md
 de_sim.cfg
 hpeesofsim.cfg
 
